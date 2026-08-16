@@ -1,0 +1,16 @@
+method,status_in_main_table,evidence_role,implementation/adaptation_note
+LSTM,audited common-interface,strict trust anchor,Repository implementation under the common chronological split and exact full-candidate evaluator; 12/12 held-out receipts include checkpoint/data hashes and exact validation replay
+DeepMove,audited common-interface,strict trust anchor,TrajPreAttnAvgLongUser-style short/long-history mechanism retained; batched variable-length session interface disclosed explicitly; 12/12 held-out receipts include checkpoint/data hashes and exact validation replay
+LightMove,adapted (A),broad comparison,Reimplementation based on original repository; batched ODE simplification disclosed
+PLSPL,adapted (A),broad comparison,Reimplementation under common next-POI interface; category proxy adaptation disclosed
+HMT-GRN,adapted (A),broad comparison,Simplified reimplementation; original GAT graph component omitted and disclosed
+LSTPM,adapted (A),broad comparison,Repository-inspired implementation standardized to common preprocessing/session/candidate interface
+STAN,adapted (A),broad comparison,Common batched implementation with an explicit upper-triangular causal attention mask
+CACSR,adapted (A),broad comparison,Repository-inspired implementation standardized to common preprocessing/session/candidate interface
+SimCSE,adapted (A),broad comparison,Representation-learning objective adapted to trajectory next-POI prediction
+VaSCL,adapted (A),broad comparison,Representation-learning objective adapted to trajectory next-POI prediction
+ReMVC,adapted (A),broad comparison,Representation-learning objective adapted to trajectory next-POI prediction
+SML,adapted (A),broad comparison,Representation-learning objective adapted to trajectory next-POI prediction
+NSTPP,adapted (A),broad comparison,Continuous point-process formulation adapted to discrete full-catalog next-POI ranking
+DSTPP,adapted (A),broad comparison,Continuous point-process formulation adapted to discrete full-catalog next-POI ranking
+MobilityLLM,adapted (A) in common table; official-repository faithful auxiliary check,broad comparison plus implementation-authenticity check,"The common-table row remains the same-split/common-interface adaptation. Separately, an official-repository-faithful GOW rerun retains the original model source and native evaluation path, with only a transformers RoPE compatibility patch, configurable seeds, and omission of train-set evaluation to avoid OOM. Native evaluator skips batches with sequence length >=700 and reports top-K reciprocal rank; these limits are disclosed."

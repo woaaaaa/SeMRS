@@ -68,3 +68,11 @@ python train_SeRMS.py --dataset www_BKC --device cuda:0 --batch_size 32 --epochs
 
 - **Acc@K**: Proportion of test cases where the ground-truth POI appears in top-K recommendations
 - **MRR**: Mean Reciprocal Rank of the ground-truth POI
+
+## Major Revision Audited Reproducibility Package
+
+The original submission implementation is preserved in the repository root.
+The audited TKDE major-revision executable, baseline implementations, per-seed receipts, case provenance, and file hashes are available under [`revision_202608/`](revision_202608/README.md).
+
+The final revision distinguishes exact full-candidate MRR from the historical top-20 reciprocal-rank quantity (`MRR@20`) and uses validation-only model selection plus a separate evaluate-only held-out test stage.
+

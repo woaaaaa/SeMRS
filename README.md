@@ -42,12 +42,12 @@ SeMRS_code/
 
 We evaluate SeRMS on four widely-used LBSN check-in datasets:
 
-| Dataset | #Users | #POIs | #Check-ins | #Samples |
-|---------|--------|-------|------------|----------|
+| Dataset | #Users | #POIs | #Prediction Targets | #Sequence Instances |
+|---------|--------|-------|---------------------|---------------------|
 | Gowalla (GOW) | 5,853 | 52,032 | 413,563 | 89,900 |
 | WeePlace (WEE) | 1,028 | 9,295 | 104,762 | 60,199 |
 | Brightkite (BKC) | 431 | 3,554 | 44,716 | 9,707 |
-| FourSquare Tokyo (TKY) | 703 | 11,177 | 60,734 | 17,478 |
+| Foursquare Tokyo (TKY) | 703 | 11,177 | 60,734 | 17,478 |
 
 ### Data Preparation
 
@@ -69,10 +69,9 @@ python train_SeRMS.py --dataset www_BKC --device cuda:0 --batch_size 32 --epochs
 - **Acc@K**: Proportion of test cases where the ground-truth POI appears in top-K recommendations
 - **MRR**: Mean Reciprocal Rank of the ground-truth POI
 
-## Major Revision Audited Reproducibility Package
+## Major Revision Reproducibility Package
 
-The original submission implementation is preserved in the repository root.
-The audited TKDE major-revision executable, baseline implementations, per-seed receipts, case provenance, and file hashes are available under [`revision_202608/`](revision_202608/README.md).
+The original submission implementation is preserved in the repository root. The final TKDE major-revision reproducibility package is available under [`revision_202608/`](revision_202608/README.md).
 
-The final revision distinguishes exact full-candidate MRR from the historical top-20 reciprocal-rank quantity (`MRR@20`) and uses validation-only model selection plus a separate evaluate-only held-out test stage.
+The synchronized 2026-08-29 package includes the final SeRMS executable identities, three-seed Overall Performance table, method-level baseline provenance and adaptation notes, final MobilityLLM three-seed results, dataset/split hashes, figure provenance, mechanism-control summaries, and the final-source computational-footprint receipt. Exact MRR is computed over the complete candidate catalog, with validation-only model selection followed by held-out evaluate-only testing.
 

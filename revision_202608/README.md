@@ -1,68 +1,92 @@
-# SeRMS TKDE Major-Revision Audited Reproducibility Package
+# SeRMS TKDE Major-Revision Reproducibility Package
 
-This directory accompanies the major revision of **Semantic-Regularized Multi-Granularity Spatial Representation Learning for Next POI Recommendation (SeRMS)**.
+Final synchronization: 2026-08-29
 
-The repository root preserves the submission-era implementation. This `revision_202608/` directory adds the audited final executable, baseline implementations, per-seed receipts, case provenance, and SHA-256 identities used by the revised paper and response letter.
+This directory accompanies the major revision of **Semantic-Regularized Multi-Granularity Spatial Representation Learning for Next POI Recommendation (SeRMS)**. The repository root preserves the submission-era implementation. This directory contains the audited final executable identity, common evaluation protocol, baseline provenance, final result tables, selected per-seed receipts, figure provenance, and runtime evidence used by the revised manuscript and response letter.
 
-## Final audited SeRMS executable
+## Final SeRMS prediction path
 
-Protocol: `serms_four_module_official_v1`
+The final result-producing path is:
 
-Sealed source identities:
+1. MLGE uses fixed p4/p5/p6 coordinate-aligned Geohash-prefix representations;
+2. a causal prefix-only Transformer encodes the observed trajectory;
+3. DIN applies K=4 routed hidden-space residual adaptation;
+4. the shared POI classifier produces base candidate scores;
+5. SDSM adds query-conditioned candidate-category calibration with `beta_sem=0.2`;
+6. TPM adds a training-history personalized log-lift prior with `beta_hist=0.4` and `gamma=25`.
 
-- `exact_source/serms_official_trainer_v1.py`: `60bb8b717c027556ba40b7c1db30119e032819504b8358e9f33ef0d7ea90d26b`
-- `exact_source/evaluate_serms_four_module_checkpoint_v1.py`: `94ce3578dc04e338d8166e6499335bb8adc13ba213be77456d28b1afef581221`
-- `exact_source/causal_core.py`: `207ac31490bec596009ea520829269fdb97559c51937770bc7d3427e90c61245`
-- `exact_source/shared_head_din.py`: `56b786a9431e6d376f156eae89e3ac17db70a215b668d916a33130f7ddca242d`
+The final headline Transformer uses random initialization. Pythia initialization and offline Pythia semantic encoding are separate attribution analyses rather than requirements of the headline configuration.
 
-The exact source files are kept byte-identical for audit. `portable/train.py` and `portable/evaluate.py` only replace the submission-machine filesystem root so the same code can run from a cloned repository. The canonical support dependencies are placed under `SeRMS_fixed/`, and their identities are recorded in `SHA256SUMS.txt`.
+## Audited source identities
 
-The result-producing path is:
+The final run audit records the following sealed source hashes:
 
-1. MLGE: fixed p4/p5/p6 coordinate-aligned mean;
-2. causal prefix-only Transformer;
-3. DIN: shared-head K=4 latent residual;
-4. shared POI classifier;
-5. SDSM candidate-level category score (`beta_sem=0.2`);
-6. TPM training-history personalized log-lift score (`beta_hist=0.4`, `gamma=25`).
+- trainer: `60bb8b717c027556ba40b7c1db30119e032819504b8358e9f33ef0d7ea90d26b`
+- evaluate-only evaluator: `94ce3578dc04e338d8166e6499335bb8adc13ba213be77456d28b1afef581221`
+- causal core: `207ac31490bec596009ea520829269fdb97559c51937770bc7d3427e90c61245`
+- DIN core: `56b786a9431e6d376f156eae89e3ac17db70a215b668d916a33130f7ddca242d`
 
-The final headline Transformer is randomly initialized; therefore `params/pythia-70M/config.json` is sufficient for the architecture definition and no Pythia weight file is required for the result-producing configuration. `revision_202608/data` is a relative symlink to the repository-root `data/` directory so the submission-era public Brightkite files remain usable without duplication. Other datasets follow the same preprocessing interface and may need to be obtained/preprocessed separately according to their original licenses.
+For anonymous release, the public trainer and evaluator copies replace only the submission-machine root path with repository-relative/environment-based root resolution. Their public hashes are `5d1bf1da9e398636bc0f698e460bc615fc3d2df39c2b1bc3c016413b5070180c` and `5f9aedc6315ce0a174fd3ef493db85c5c6b152a5b9a73e673d70e71a9ae9d230`, respectively. The causal core and DIN core remain byte-identical to the audited versions. `portable/train.py` and `portable/evaluate.py` provide repository-root-aware launchers without changing the model, loss, or evaluation logic.
 
-All formal training uses training/validation only for checkpoint selection. The held-out test is opened by a separate evaluate-only stage after source/checkpoint/data identities are frozen.
+## Evaluation protocol
 
-## Final BKC DIN result
+- Complete sessions are assigned chronologically to train/validation/test partitions.
+- Checkpoint selection uses train/validation only.
+- Held-out test evaluation occurs after checkpoint selection.
+- Accuracy@K uses the complete candidate POI catalog.
+- MRR is exact reciprocal rank over the complete candidate POI catalog and is not truncated at top-K.
+- The final main table reports three-seed mean±sample standard deviation for every row.
 
-The final audited three-seed Full-minus-w/o-DIN result is:
+Dataset split identities and file hashes are in `audit/dataset_split_manifest.csv`.
 
-- seed 202761: `+0.000315063`
-- seed 202762: `+0.000834711`
-- seed 202763: `-0.000847606`
-- mean ± sample std: **`+0.000100723 ± 0.000861397`**
-- paired direction: **2/3 positive**
+## Final baseline evidence
 
-The revised paper therefore reports a **small positive mean DIN contribution on BKC**, with the uncertainty shown explicitly.
+The final 19-baseline provenance registry is:
 
-## Directory contents
+- `audit/final_baseline_provenance_20260829.md`
 
-- `exact_source/`: byte-identical preservation copies of the sealed trainer/evaluator/core/DIN sources.
-- `SeRMS_fixed/`: canonical package layout plus the audited support dependencies needed by the exact trainer.
-- `portable/`: path-parameterizing launchers; no model or objective logic is changed.
-- `params/pythia-70M/config.json`: architecture config used by the random-initialized headline Transformer.
-- `baselines/`: audited common-interface baseline implementations used by the revision package.
-- `receipts/`: per-run lightweight strict baseline receipts.
-- `audit/baseline_provenance_registry.csv`: faithful/adapted status and material implementation changes.
-- `audit/strict_baseline_per_seed_receipts.csv`: per-seed strict baseline results.
-- `audit/source_aligned_exact_mrr.csv` and `audit/audited_exact_mrr.csv`: exact-MRR trust-anchor summaries.
-- `audit/dataset_split_manifest.csv`: dataset/split identities.
-- `audit/mainpath_sensitivity.csv`: final-path validation sensitivity receipts.
-- `audit/case_provenance_summary.csv`: representative validation-side cases used in the revision figures.
-- `audit/serms_sdsm_case_top7_20260816.json`: persisted Top-7 category distributions and target-rank changes for the three strict SDSM validation cases used by Figs. 9/10; generated from the final executable with `test_loaded=false`.
-- `audit/bkc_din_final_audit.csv`: final BKC Full/w-o-DIN paired three-seed result.
-- `SHA256SUMS.txt`: SHA-256 for every file in this revision directory.
+The frozen publication values are mirrored in:
+
+- `audit/final_main_table_20260829.csv`
+
+Important implementation disclosures include:
+
+- `MobilityLLM^A` is a three-seed causal task-aligned row. It uses observed `X_tau` only, `uses_native_Y_tau=False`, zero skipped held-out queries, and exact full-catalog MRR. Its per-seed final results are in `audit/mobilityllm_final_three_seed_20260829.csv`.
+- ASTHL and DCHL remain marked `A`. Their source-pinned released scorers are user-level and do not consume the current-session prefix.
+- LSTPM, Flashback, MTNet, ASTHL, and DCHL are tied to pinned released-source identities listed in the final provenance registry.
+- The A@K tie audit summary is in `audit/a_at_k_tie_audit_summary_20260828.csv`. The two cutoff-changing queries found in 132 adapted runs do not change any displayed main-table cell at manuscript precision.
+
+## Design and mechanism evidence
+
+- `audit/din_lambda_fixed_dropout_20260828.csv` records the corrected WEE `lambda_DIN` diagnostic with expert dropout fixed at 0.1.
+- `audit/case_provenance_summary.csv` records the final Fig.7/Fig.9/Fig.10/Fig.11 case identities and explicitly removes the disputed legacy Fig.11 rank comparison from final use.
+- `audit/final_figure_provenance_20260829.csv` records the final scientific-figure filenames and hashes.
+- `audit/serms_gow_runtime_benchmark_20260829.json` records the final-source GOW evaluate-only runtime benchmark used in RQ4.
+
+## Computational-footprint receipt
+
+The GOW benchmark uses the final-source Full model on an NVIDIA GeForce RTX 3090, validation queries only, after 10 warm-up batches:
+
+- 20,902 measured queries;
+- 0.296 ms/query;
+- approximately 3,377 queries/s;
+- 4.69 GiB peak CUDA allocation;
+- 78.68M forward-active trainable parameters;
+- 2.70M mobility-specific parameters (3.44%).
+
+This is a hardware/protocol-specific footprint measurement, not a cross-baseline latency ranking.
+
+## Directory guide
+
+- `exact_source/`: final SeRMS source copies; trainer/evaluator have path-only anonymization, while causal core/DIN remain byte-identical to the audited source.
+- `SeRMS_fixed/`: support modules needed by the audited executable.
+- `portable/`: repository-root-aware training/evaluation launchers.
+- `baselines/`: strict common-interface baseline evaluator utilities included in the original audit package.
+- `receipts/`: lightweight strict-baseline receipts from the audit package.
+- `audit/`: final protocol, provenance, results, case evidence, tie audit, and runtime records.
+- `params/pythia-70M/config.json`: architecture configuration used where required by the compatible Transformer implementation.
 
 ## Example training command
-
-From the repository root, the included Brightkite files are available through the `revision_202608/data` symlink. For other datasets, place the preprocessed files under `data/new_datasets/` using the same naming/interface. Example:
 
 ```bash
 python revision_202608/portable/train.py \
@@ -75,6 +99,4 @@ python revision_202608/portable/train.py \
   --output_dir outputs/serms_official_v1
 ```
 
-## Evaluation terminology
-
-The strict trust-anchor comparison ranks the complete POI catalog and reports exact MRR. The historical broad evaluator retained only top-20 predictions before reciprocal-rank aggregation; that quantity is therefore labeled `MRR@20` in the revised manuscript rather than being mixed with exact MRR.
+Dataset redistribution remains subject to the original dataset licenses. The repository includes only material that can be redistributed under the existing project setup.
